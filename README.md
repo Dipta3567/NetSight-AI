@@ -2,6 +2,8 @@
 
 A visual network monitor for Windows that maps the devices on a local network and shows which real websites and apps a PC and its Mobile Hotspot clients use, without installing any capture driver.
 
+**⬇️ Download for Windows: [NetSight-AI.exe (latest release)](https://github.com/Dipta3567/NetSight-AI/releases/latest)**. It runs on your own PC because it scans your local network, so there is no online demo.
+
 NetSight-AI only observes. It never spoofs, intercepts or redirects anyone's traffic, never puts the network adapter in promiscuous mode, and never changes router, firewall, registry or adapter settings.
 
 ---
@@ -53,7 +55,7 @@ Further limits that apply to every network:
 
 ## Download and run (Windows 10/11)
 
-1. Download `NetSight-AI.exe` from this repository's **Releases** page. Each release also lists the file's SHA-256 checksum.
+1. Download `NetSight-AI.exe` from this repository's [**Releases** page](https://github.com/Dipta3567/NetSight-AI/releases/latest). Each release also lists the file's SHA-256 checksum.
 2. Double-click it. The executable is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Choose **More info → Run anyway**.
 3. A splash screen appears while the single-file `.exe` unpacks (about 10–20 s on first start). Then the NetSight-AI control window opens, and the dashboard opens in the default browser at `http://localhost:8501`.
 4. Press **Scan now** in the dashboard sidebar.
@@ -67,8 +69,8 @@ No Python installation and no Npcap are required.
 ### Windows
 
 ```powershell
-git clone <your-repo-url>
-cd netsight-ai
+git clone https://github.com/Dipta3567/NetSight-AI.git
+cd NetSight-AI
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
@@ -77,8 +79,8 @@ pip install -r requirements.txt
 ### macOS / Linux
 
 ```bash
-git clone <your-repo-url>
-cd netsight-ai
+git clone https://github.com/Dipta3567/NetSight-AI.git
+cd NetSight-AI
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
