@@ -1,0 +1,44 @@
+# secrets — never commit API keys
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# local data (scan results and DNS history stay on this PC)
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python / build output
+venv/
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.exe
+.pytest_cache/
+
+# logs and temp files
+*.log
+*.tmp
+tmp/
+temp/
+
+# old pyvis output folders (no longer used)
+lib/
+src/lib/
+
+# editors / OS / local tool settings
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# private notes (not for GitHub)
+PUBLISHING.md
+PROGRESS.md

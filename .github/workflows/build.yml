@@ -1,0 +1,83 @@
+# Builds NetSight-AI.exe on GitHub's Windows machines.
+#  - Every push / pull request: run the tests and build the .exe (download it from the run's "Artifacts").
+#  - Push a tag like v1.0.0: also create a GitHub Release with NetSight-AI.exe attached.
+name: Build Windows exe
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed only to attach the .exe to a Release on tag pushes
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Make sure no API key is in the repo
+        shell: pwsh
+        run: |
+          if (Test-Path .env) { Write-Error ".env must never be committed"; exit 1 }
+
+      - name: Run tests
+        run: python -m pytest -q
+
+      - name: Build NetSight-AI.exe
+        run: pyinstaller netsight.spec --noconfirm --clean
+
+      - name: Smoke test (the exe starts and the dashboard answers)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\NetSight-AI.exe -ArgumentList "--no-browser" -PassThru
+          $ok = $false
+          foreach ($i in 1..60) {
+            Start-Sleep -Seconds 2
+            try {
+              $r = Invoke-WebRequest -Uri http://127.0.0.1:8501/_stcore/health -UseBasicParsing -TimeoutSec 3
+              if ($r.Content -match "ok") { $ok = $true; break }
+            } catch {}
+          }
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          if (-not $ok) { Write-Error "NetSight-AI.exe did not start"; exit 1 }
+          Write-Host "NetSight-AI.exe started and answered on port 8501"
+
+      - name: Write the SHA-256 checksum
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash dist\NetSight-AI.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  NetSight-AI.exe" | Out-File -Encoding ascii dist\NetSight-AI.exe.sha256
+          Get-Content dist\NetSight-AI.exe.sha256
+
+      - name: Upload the exe as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetSight-AI-windows
+          path: |
+            dist/NetSight-AI.exe
+            dist/NetSight-AI.exe.sha256
+
+      - name: Attach the exe to a GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/NetSight-AI.exe
+            dist/NetSight-AI.exe.sha256
+          generate_release_notes: true

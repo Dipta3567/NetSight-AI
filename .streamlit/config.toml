@@ -1,0 +1,16 @@
+# Used when running from source with `streamlit run src/app.py` from the project folder.
+# The .exe launcher passes the same settings on its command line.
+
+[server]
+address = "127.0.0.1"    # only this PC can open the dashboard (not the rest of the Wi-Fi)
+headless = true
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false # no usage statistics sent to Streamlit
+
+[client]
+toolbarMode = "viewer"   # hide Streamlit's developer menu / "Deploy" button
+
+[theme]
+base = "dark"

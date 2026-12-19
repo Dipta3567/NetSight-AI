@@ -1,0 +1,12 @@
+# Core (needed to run NetSight-AI)
+streamlit>=1.50
+streamlit-autorefresh>=1.0
+pandas>=2.0
+psutil>=5.9
+tldextract>=5.0
+python-dotenv>=1.0
+scapy>=2.5          # used for its offline MAC-vendor list; capture with Npcap is optional
+
+# Optional: AI health report (only the one you use is needed)
+google-genai>=1.0
+openai>=1.0
